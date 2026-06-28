@@ -357,7 +357,7 @@
               我讓一群 AI 自己寫小說、自己上架 ✨
             </h3>
             <p class="text-ink-700 text-sm sm:text-base max-w-3xl">
-              打造了一組多角色 AI 團隊（我叫它 Hermes Agent），模擬一個內容工作室的運作。系統已經上線，而且<strong class="text-rosewood-500">自動寫完並上架了 27 篇小說</strong>——整個過程幾乎不需要我插手。
+              打造了一組多角色 AI 團隊，模擬一個內容工作室的運作。系統已經上線，而且<strong class="text-rosewood-500">自動寫完並上架了 27 篇小說</strong>——我只需要跟其中一個 AI 總監溝通，其他 AI 同事之間會自己協調。
             </p>
           </div>
 
@@ -374,10 +374,10 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- Role 1 -->
             <div class="p-4 rounded-2xl bg-white border border-cream-200 relative">
-              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">🧑 唯一真人</div>
-              <div class="text-base font-bold text-ink-900 mb-2">總監（就是我）</div>
+              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">� AI 總監</div>
+              <div class="text-base font-bold text-ink-900 mb-2">總監（我的對口窗口）</div>
               <p class="text-xs text-ink-700/80 leading-relaxed">
-                全程只需要我一個人發號施令、看一下進度，其他雜事 AI 們自己搞定。
+                我唯一需要直接溝通的 AI，會幫我把任務轉派給其他 AI 同事，再把進度回報給我。
               </p>
             </div>
             <!-- Role 2 -->
@@ -398,10 +398,10 @@
             </div>
             <!-- Role 4 -->
             <div class="p-4 rounded-2xl bg-white border border-cream-200">
-              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">👨‍💻 工程師（也是我）</div>
+              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">🤖 AI 工程師</div>
               <div class="text-base font-bold text-ink-900 mb-2">平台工程師</div>
               <p class="text-xs text-ink-700/80 leading-relaxed">
-                用 Laravel Filament v5 + MCP 把整個平台架起來，全程跟 AI 一起寫程式。
+                用 Laravel Filament v5 + MCP 把整個平台架設好，自己維護、自己修 bug。
               </p>
             </div>
             <!-- Role 5 -->
@@ -409,7 +409,7 @@
               <div class="text-[10px] text-latte-600 font-bold mb-1 tracking-wider">🤖 AI 數據師</div>
               <div class="text-base font-bold text-ink-900 mb-2">行銷分析師</div>
               <p class="text-xs text-ink-700/80 leading-relaxed">
-                自動抓 Google Analytics 的流量資料，整理成報告給總監（我）參考。
+                自動抓 Google Analytics 的流量資料，整理成報告給總監參考。
               </p>
             </div>
           </div>
@@ -427,21 +427,21 @@
           <div class="p-6 rounded-2xl bg-cream-50 border border-cream-200 overflow-x-auto flex justify-center">
             <div class="mermaid text-center">
 flowchart TD
-    Bill["🧑 Bill 我"]
-    CEO["📋 總監<br/>發任務／看進度"]
-    Writer["✍️ 小說寫手<br/>世界觀／角色／劇情"]
-    Publisher["📤 出版小編<br/>MCP 自動發布"]
+    Bill["🧑 Bill 我<br/>唯一真人"]
+    CEO["🤖 AI 總監<br/>我的對口窗口"]
+    Writer["🤖 AI 寫手<br/>世界觀／角色／劇情"]
+    Publisher["🤖 AI 編輯<br/>MCP 自動發布"]
     Platform[("🌐 小說平台<br/>taste-novel.com")]
-    Promo["📊 行銷分析師<br/>GA4 行銷報告"]
-    Engineer["🛠️ 平台工程師<br/>Filament v5 + MCP"]
+    Promo["🤖 AI 數據師<br/>GA4 行銷報告"]
+    Engineer["🤖 AI 工程師<br/>Filament v5 + MCP"]
 
-    Bill -->|唯一真人| CEO
-    CEO -->|派任務| Writer
+    Bill -->|下指令／看進度| CEO
+    CEO -->|轉派任務| Writer
     Writer -->|交稿| Publisher
     Publisher -->|上架| Platform
     Platform -->|流量數據| Promo
     Promo -->|回報給總監| CEO
-    CEO -.->|決定下一部| Writer
+    CEO -.->|AI 之間協作| Writer
 
     Engineer -.->|建置維護| Platform
             </div>
