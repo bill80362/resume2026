@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill 陳俊瑋 | PHP / Laravel 後端工程師 & AI 自動化開發者</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              850: '#151f32',
+              900: '#0f172a',
+              950: '#090d16',
+            },
+            primary: {
+              500: '#3b82f6',
+              600: '#2563eb',
+              400: '#60a5fa',
+            },
+            accent: {
+              500: '#10b981',
+              400: '#34d399',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Mermaid JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .glow-blob {
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(96, 165, 250, 0.3);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.12);
+    }
+    /* Toast Notification */
+    #toast {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+<script src="/_aistudio-iframe.js"></script></head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative selection:bg-primary-500 selection:text-white">
+
+  <!-- Background Glow & Grid -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+  <div class="fixed top-[-10%] left-[20%] w-[500px] h-[500px] bg-primary-600/15 rounded-full glow-blob animate-pulse"></div>
+  <div class="fixed bottom-[10%] right-[10%] w-[450px] h-[450px] bg-emerald-600/10 rounded-full glow-blob"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 bg-slate-900 border border-primary-500/40 shadow-2xl rounded-xl text-sm font-medium text-white backdrop-blur-md">
+    <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toast-msg">已複製內容</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-mono font-bold text-lg tracking-tight group">
+        <span class="w-16 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-primary-500/20 group-hover:scale-105 transition-transform">Bill</span>
+        <span class="text-white">陳俊瑋</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-primary-400 transition-colors">自我介紹</a>
+        <a href="#expertise" class="hover:text-primary-400 transition-colors">核心專長</a>
+        <a href="#works" class="hover:text-primary-400 transition-colors">AI 實戰作品</a>
+        <a href="#cooperation" class="hover:text-primary-400 transition-colors">合作方式</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 font-medium text-sm transition-all duration-300 shadow-lg shadow-emerald-500/5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
+          <span>加 LINE 聯繫</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-28">
+
+    <!-- Hero / About Section -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 font-mono text-xs font-semibold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-primary-400 animate-ping"></span>
+          PHP / Laravel Senior Backend & AI Vibe Coder
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+          你好，我是 <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-blue-300 to-indigo-400">Bill 陳俊瑋</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl">
+          我習慣把每個案子當成<strong class="text-white font-semibold underline decoration-primary-500/60 underline-offset-4">要解決的問題</strong>，而不只是寫程式——這也是這幾年開始投入 <span class="text-primary-300 font-medium">AI 自動化與 Agent 協同開發</span>的原因。
+        </p>
+
+        <!-- Contact Pills Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+          <!-- Phone -->
+          <button onclick="copyText('0921515408', '電話號碼 0921-515408')" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-primary-500/50 hover:bg-slate-850 text-left transition-all group">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-primary-500/10 text-primary-400 group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 font-mono">聯絡電話 (點擊複製)</div>
+                <div class="text-sm font-semibold text-slate-100 font-mono mt-0.5">0921-515408</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-500 group-hover:text-primary-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </button>
+
+          <!-- Line ID -->
+          <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-emerald-500/50 hover:bg-slate-850 text-left transition-all group">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 font-mono">Line ID (點擊加好友)</div>
+                <div class="text-sm font-semibold text-emerald-400 font-mono mt-0.5">bill80362</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+
+          <!-- Location -->
+          <div class="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-xl bg-slate-900/50 border border-white/5 text-slate-300">
+            <div class="p-2 rounded-lg bg-slate-800 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">主要據點</div>
+              <div class="text-sm font-medium text-slate-200 mt-0.5">台中市東區公園東路166號 <span class="text-slate-400 text-xs">(台中火車站附近)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar Card -->
+      <div class="lg:col-span-4 flex justify-center">
+        <div class="relative group w-72 h-72 sm:w-80 sm:h-80 rounded-3xl p-1 bg-gradient-to-b from-primary-500/40 via-indigo-500/20 to-transparent">
+          <div class="absolute -inset-1 bg-gradient-to-r from-primary-500 to-indigo-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+          <div class="relative w-full h-full rounded-[22px] bg-slate-900 overflow-hidden border border-white/10 shadow-2xl flex flex-col justify-end">
+            <!-- Simulated Tech Avatar Background / Placeholder -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-slate-800/30 flex items-center justify-center">
+              <div class="text-center p-6 space-y-3">
+                <div class="w-24 h-24 mx-auto rounded-full bg-primary-500/20 border border-primary-500/40 flex items-center justify-center text-primary-400 shadow-inner">
+                  <img src="./photo.jpg" alt="Bill Avatar" class="w-20 h-20 rounded-full object-cover">
+                  <!-- <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg> -->
+                </div>
+                <div class="font-mono text-sm font-semibold text-slate-200">Laravel / AI Architect</div>
+                <div class="text-xs text-slate-400 font-mono">後端開發 × AI 賦能</div>
+              </div>
+            </div>
+            <!-- Overlay Info -->
+            <div class="relative z-10 p-5 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent backdrop-blur-[2px] border-t border-white/5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-primary-400">STATUS: OPEN FOR REMOTE / CONSULT</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <h2 class="text-xs font-mono font-semibold text-primary-400 uppercase tracking-widest">Core Competencies</h2>
+          <p class="text-2xl sm:text-3xl font-bold text-white mt-1">專長與解決方案</p>
+        </div>
+        <div class="text-sm text-slate-400 font-mono">
+          精通 Laravel 後端架構設計與高併發優化
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">扎實核心基礎</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            擁有多年資深 PHP 後端開發經驗，專精於 <strong class="text-white font-mono">Laravel</strong> 框架生態、<strong class="text-white font-mono">MySQL</strong> 資料庫結構規劃與 <strong class="text-white font-mono">Redis</strong> 快取應用。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">Laravel</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">PHP 8+</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">MySQL</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">Redis</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">大數據報表優化</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            導入 <strong class="text-amber-300 font-mono">ClickHouse</strong> 列式資料庫，徹底解決傳統 MySQL 在億級數據下的分析查詢瓶頸，產出原本做不到的實時大數據分析報表。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">ClickHouse</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">Big Data</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">Query Tuning</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">高併發效能優化</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            導入 <strong class="text-emerald-300 font-mono">Laravel Octane</strong> (FrankenPHP / RoadRunner) 常駐記憶體機制，讓系統 QPS 效能躍升 <strong class="text-white">7~10 倍</strong>，同時大幅降低雲端主機成本。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Laravel Octane</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">FrankenPHP</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">7-10x Speed</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">極速開發交付</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            結合 <strong class="text-purple-300 font-mono">AI 協同開發 (Vibe Coding)</strong> 與 <strong class="text-white font-mono">Filament</strong> Admin 快速構建後台，將原本需要 2 週的工作量縮短至 <strong class="text-white">2 天內</strong>高品質產出。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Filament v5</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">AI Vibe Coding</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">MCP</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">長期穩定維護</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            搭配 <strong class="text-cyan-300 font-mono">open-spec</strong> 規範導向開發，讓 AI 產出的程式碼變得高度模組化、可控且具備測試涵蓋，絕不讓專案上線後爛尾失控。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">open-spec</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">Clean Code</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden group">
+          <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white group-hover:text-primary-400 transition-colors">彈性擴展架構</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            熟悉 <strong class="text-rose-300 font-mono">Load Balancing</strong> 與分散式無狀態架構設計，系統可隨流量無縫平行擴充（Horizontal Scaling），無須重寫底層邏輯。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20">Load Balancing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works / Showcase Section -->
+    <section id="works" class="space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <h2 class="text-xs font-mono font-semibold text-primary-400 uppercase tracking-widest">Portfolio</h2>
+          <p class="text-2xl sm:text-3xl font-bold text-white mt-1">作品：AI 自主循環系統</p>
+        </div>
+        <a href="https://taste-novel.com/novels" target="_blank" class="inline-flex items-center gap-2 text-sm font-mono text-primary-400 hover:text-primary-300 transition-colors">
+          <span>訪問 taste-novel.com</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        </a>
+      </div>
+
+      <!-- Main Showcase Container -->
+      <div class="rounded-3xl bg-slate-900/90 border border-primary-500/30 overflow-hidden shadow-2xl shadow-primary-500/5">
+        <!-- Top Banner -->
+        <div class="p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold border border-emerald-500/30">LIVE PRODUCTION</span>
+              <span class="text-xs text-slate-400 font-mono">小說平台實戰</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Hermes Agent — 多角色 AI 內容團隊自主運作
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base max-w-3xl">
+              打造一組多角色 AI Agent（Hermes Agent），模擬完整內容創作者團隊。系統已上線並<strong class="text-emerald-400 font-mono">自動創作發布 27 篇小說</strong>，驗證了「AI 自主創作 → 自動發布 → 數據分析回饋」的完整閉環。
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a href="https://taste-novel.com/novels" target="_blank" class="px-5 py-3 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-medium text-sm text-center shadow-lg shadow-primary-600/20 transition-all">
+              查看線上小說平台
+            </a>
+          </div>
+        </div>
+
+        <!-- Roles Grid -->
+        <div class="p-6 sm:p-8 bg-slate-950/50">
+          <h4 class="text-sm font-mono font-semibold text-slate-400 mb-6 uppercase tracking-wider">多角色團隊職掌協作分工</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Role 1 -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-blue-500/30 relative">
+              <div class="text-xs font-mono text-blue-400 font-bold mb-1">ONLY HUMAN</div>
+              <div class="text-base font-bold text-white mb-2">總監 (CEO)</div>
+              <p class="text-xs text-slate-300 leading-normal">
+                唯一需人工溝通的角色，只負責發布任務與追蹤進度，其餘協作由 AI 自主完成。
+              </p>
+            </div>
+            <!-- Role 2 -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30">
+              <div class="text-xs font-mono text-purple-400 font-bold mb-1">AI AGENT</div>
+              <div class="text-base font-bold text-white mb-2">小說寫手</div>
+              <p class="text-xs text-slate-300 leading-normal">
+                負責世界觀構建、角色性格設定與長篇劇情段落創作。
+              </p>
+            </div>
+            <!-- Role 3 -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30">
+              <div class="text-xs font-mono text-amber-400 font-bold mb-1">AI AGENT</div>
+              <div class="text-base font-bold text-white mb-2">出版手</div>
+              <p class="text-xs text-slate-300 leading-normal">
+                透過 MCP (Model Context Protocol) 自動化排版並將小說發布上架。
+              </p>
+            </div>
+            <!-- Role 4 -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+              <div class="text-xs font-mono text-cyan-400 font-bold mb-1">VIBE CODING</div>
+              <div class="text-base font-bold text-white mb-2">平台工程師</div>
+              <p class="text-xs text-slate-300 leading-normal">
+                以 Laravel Filament v5 + MCP 架構，全程 Vibe Coding 建置與維護平台。
+              </p>
+            </div>
+            <!-- Role 5 -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+              <div class="text-xs font-mono text-emerald-400 font-bold mb-1">DATA ANALYST</div>
+              <div class="text-base font-bold text-white mb-2">行銷分析師</div>
+              <p class="text-xs text-slate-300 leading-normal">
+                串接 GA4 自動產出行銷流量報告，提供總監決策下一部作品方向。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mermaid Diagram Box -->
+        <div class="p-6 sm:p-10 border-t border-white/10 bg-slate-900">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+              <span class="text-sm font-mono font-bold text-white">自動化閉環系統架構圖 (Mermaid Flowchart)</span>
+            </div>
+            <span class="text-xs text-slate-400 font-mono hidden sm:inline">動態渲染 CDN</span>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-950 border border-white/5 overflow-x-auto flex justify-center">
+            <div class="mermaid text-center">
+flowchart TD
+    Bill["Bill 人類"]
+    CEO["總監<br/>發布任務／追蹤進度"]
+    Writer["小說寫手<br/>世界觀／角色／劇情"]
+    Publisher["出版手<br/>MCP 自動發布"]
+    Platform[("小說平台<br/>taste-novel.com")]
+    Promo["行銷分析師<br/>GA4 行銷報告"]
+    Engineer["平台工程師<br/>Filament v5 + MCP"]
+
+    Bill -->|唯一人工溝通| CEO
+    CEO -->|派發創作任務| Writer
+    Writer -->|完成稿件| Publisher
+    Publisher -->|自動上架| Platform
+    Platform -->|流量數據| Promo
+    Promo -->|行銷報告回饋| CEO
+    CEO -.->|決策下一部方向| Writer
+
+    Engineer -.->|建置與維護| Platform
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-400 mt-6 text-center leading-relaxed">
+            💡 此套架構驗證了<strong class="text-slate-200">「AI Agent 自主協作 → 自動發布 → 自動分析回饋」</strong>的完整閉環，可輕易延伸至電商自動化、行銷內容矩陣與企業內部流程自動化等商用場景。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cooperation Section -->
+    <section id="cooperation" class="glass-card rounded-3xl p-8 sm:p-12 border border-emerald-500/30 relative overflow-hidden text-center space-y-8">
+      <div class="absolute -top-24 -right-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-semibold">
+          🤝 LET'S WORK TOGETHER
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">合作方式與聯絡諮詢</h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          無論是<strong class="text-white font-medium">長期配合工程師</strong>、<strong class="text-white font-medium">專案系統外包</strong>，或是<strong class="text-white font-medium"> AI 架構技術顧問</strong>，皆歡迎隨時討論。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-xl shadow-emerald-500/20 hover:scale-105 transition-all">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
+          <span>點我加 Line 聊聊</span>
+        </a>
+
+        <button onclick="copyText('bill80362', 'Line ID bill80362')" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-sm border border-white/10 transition-all">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>複製 Line ID: bill80362</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-slate-950 py-8 text-center text-xs font-mono text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 Bill 陳俊瑋. All rights reserved.</div>
+      <div class="flex items-center gap-4">
+        <span>PHP / Laravel</span>
+        <span>•</span>
+        <span>ClickHouse</span>
+        <span>•</span>
+        <span>AI Agent MCP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Mermaid
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      securityLevel: 'loose',
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+
+    // Copy Toast Helper
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        const msg = document.getElementById('toast-msg');
+        msg.textContent = `已複製 ${label}`;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }).catch(err => {
+        alert('複製失敗，請手動複製: ' + text);
+      });
+    }
+  </script>
+</body>
+</html>
