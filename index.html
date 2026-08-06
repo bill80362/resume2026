@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bill 陳俊瑋｜我寫程式，也幫你解決問題</title>
+  <title>AI 導入 × Laravel 技術顧問 | Bill 陳俊瑋</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -11,39 +11,42 @@
       theme: {
         extend: {
           colors: {
-            cream: {
-              50:  '#fdfaf4',
-              100: '#faf3e7',
-              200: '#f3e7d3',
-              300: '#ead4b3',
+            navy: {
+              50:  '#f0f3f8',
+              100: '#dce3ed',
+              200: '#bcc8db',
+              300: '#94a6c2',
+              400: '#6e81a3',
+              500: '#4a5b7f',
+              600: '#3a4a6a',
+              700: '#2d3a56',
+              800: '#1e2840',
+              900: '#131b2e',
             },
-            latte: {
-              400: '#d9a87a',
-              500: '#c98a59',
-              600: '#a86c3f',
+            gold: {
+              400: '#e8c56d',
+              500: '#d4a843',
+              600: '#b88a2e',
             },
-            rosewood: {
-              500: '#b85c4a',
-              600: '#9a4a3c',
+            teal: {
+              400: '#5db5a4',
+              500: '#3d9e8c',
+              600: '#2d7d6e',
             },
-            sage: {
-              400: '#9bb59b',
-              500: '#6f8e72',
-              600: '#4f6a52',
-            },
-            ink: {
-              700: '#5a4632',
-              800: '#3f3221',
-              900: '#2a2117',
+            warm: {
+              50:  '#fefdfb',
+              100: '#faf7f0',
+              200: '#f0e8d5',
             }
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', '"Quicksand"', 'system-ui', 'sans-serif'],
-            hand: ['"Caveat"', '"Noto Sans TC"', 'cursive'],
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
           },
           boxShadow: {
-            soft: '0 8px 30px rgba(168, 108, 63, 0.08)',
-            card: '0 4px 20px rgba(90, 70, 50, 0.06)',
+            soft: '0 4px 24px rgba(30, 40, 64, 0.06)',
+            card: '0 2px 16px rgba(30, 40, 64, 0.05)',
+            glow: '0 0 40px rgba(61, 158, 140, 0.12)',
           }
         }
       }
@@ -52,62 +55,47 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <!-- Mermaid JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     body {
-      font-family: 'Noto Sans TC', 'Quicksand', sans-serif;
-      background-color: #fdfaf4;
-      color: #3f3221;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #fefdfb;
+      color: #2d3a56;
       overflow-x: hidden;
     }
-    .bg-paper {
-      background-color: #fdfaf4;
-      background-image:
-        radial-gradient(rgba(168, 108, 63, 0.06) 1px, transparent 1px),
-        radial-gradient(rgba(168, 108, 63, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px, 14px 14px;
-      background-position: 0 0, 7px 7px;
+    .bg-dot {
+      background-image: radial-gradient(rgba(30, 40, 64, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .blob {
-      filter: blur(80px);
-      z-index: 0;
-      pointer-events: none;
+    .gradient-text {
+      background: linear-gradient(135deg, #2d3a56 0%, #3d9e8c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .paper-card {
-      background: #ffffff;
-      border: 1px solid #f0e4d0;
-      box-shadow: 0 4px 20px rgba(90, 70, 50, 0.06);
-      transition: all 0.3s ease;
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .paper-card:hover {
-      transform: translateY(-2px);
-      border-color: #d9a87a;
-      box-shadow: 0 10px 30px rgba(168, 108, 63, 0.12);
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(30, 40, 64, 0.1);
     }
-    .tape {
+    .step-line::before {
+      content: '';
       position: absolute;
-      width: 70px;
-      height: 22px;
-      background: rgba(217, 168, 122, 0.45);
-      transform: rotate(-4deg);
-      top: -10px;
+      top: 28px;
       left: 50%;
-      margin-left: -35px;
-      border-left: 1px dashed rgba(255,255,255,0.4);
-      border-right: 1px dashed rgba(255,255,255,0.4);
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #d4a843, #3d9e8c);
+      z-index: 0;
     }
-    .hand { font-family: 'Caveat', 'Noto Sans TC', cursive; }
-    .underline-wave {
-      background-image: linear-gradient(transparent 70%, rgba(217, 168, 122, 0.45) 70%);
-      background-size: 8px 100%;
-      background-repeat: repeat-x;
-      background-position: 0 100%;
-      padding: 0 2px;
+    .step-dot {
+      position: relative;
+      z-index: 1;
     }
-    /* Toast Notification */
+    /* Toast */
     #toast {
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
       transform: translateY(100%);
@@ -117,417 +105,498 @@
       transform: translateY(0);
       opacity: 1;
     }
+    /* Pulse ring */
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #3d9e8c;
+      animation: pulse-ring 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
   </style>
-<script src="/_aistudio-iframe.js"></script></head>
-<body class="bg-cream-50 text-ink-800 min-h-screen relative selection:bg-latte-400/40 selection:text-ink-900">
+</head>
+<body class="bg-warm-50 text-navy-700 min-h-screen selection:bg-teal-400/30 selection:text-navy-800">
 
-  <!-- Soft Background Blobs -->
-  <div class="fixed top-[-10%] right-[-5%] w-[480px] h-[480px] bg-latte-400/20 rounded-full blob"></div>
-  <div class="fixed bottom-[-15%] left-[-10%] w-[520px] h-[520px] bg-rosewood-500/10 rounded-full blob"></div>
-
-  <!-- Toast Notification Container -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 bg-white border border-latte-400/50 shadow-soft rounded-2xl text-sm font-medium text-ink-800">
-    <svg class="w-5 h-5 text-sage-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-    <span id="toast-msg">已複製內容</span>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 bg-white border border-navy-200 shadow-soft rounded-xl text-sm font-medium text-navy-700">
+    <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toast-msg">已複製</span>
   </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-xl border-b border-cream-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <!-- ===== Navbar ===== -->
+  <header class="sticky top-0 z-40 bg-warm-50/90 backdrop-blur-xl border-b border-navy-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
-        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-latte-400 to-rosewood-500 flex items-center justify-center text-white shadow-soft group-hover:rotate-6 transition-transform">
-          <span class="font-bold text-lg">B</span>
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-navy-600 to-teal-500 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+          <span class="font-bold text-white text-sm">B</span>
         </span>
-        <span class="font-bold text-lg text-ink-900">Bill 陳俊瑋</span>
+        <span class="font-semibold text-navy-800 text-sm hidden sm:inline">Bill 陳俊瑋</span>
+        <span class="hidden sm:inline text-navy-400 mx-1">|</span>
+        <span class="text-xs text-teal-600 font-medium hidden sm:inline">Technical Consultant</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-700">
-        <a href="#about" class="hover:text-rosewood-500 transition-colors">關於我</a>
-        <a href="#expertise" class="hover:text-rosewood-500 transition-colors">我可以幫你什麼</a>
-        <a href="#works" class="hover:text-rosewood-500 transition-colors">最近作品</a>
-        <a href="#cooperation" class="hover:text-rosewood-500 transition-colors">聊聊吧</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navy-600">
+        <a href="#services" class="hover:text-teal-600 transition-colors">服務項目</a>
+        <a href="#why-me" class="hover:text-teal-600 transition-colors">為什麼找我</a>
+        <a href="#process" class="hover:text-teal-600 transition-colors">合作流程</a>
+        <a href="#contact" class="hover:text-teal-600 transition-colors">聯絡我</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-medium text-sm shadow-soft transition-all">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
-          <span>加我 LINE</span>
-        </a>
-      </div>
+      <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm shadow-soft transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        <span>預約諮詢</span>
+      </a>
     </div>
   </header>
 
-  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-24">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-28">
 
-    <!-- Hero / About Section -->
-    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4">
-      <div class="lg:col-span-8 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosewood-500/10 border border-rosewood-500/20 text-rosewood-600 text-xs font-medium">
-          <span class="w-1.5 h-1.5 rounded-full bg-rosewood-500 animate-pulse"></span>
-          程式是我的工具，解決問題才是我的工作
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink-900 leading-[1.2]">
-          你好，我是 <span class="hand text-rosewood-500 text-[1.1em] -ml-1">Bill</span>
-          <span class="block text-ink-700 text-3xl sm:text-4xl mt-2 font-medium">陳俊瑋，一個喜歡把事做好的工程師 ☕</span>
-        </h1>
-
-        <p class="text-lg text-ink-700 leading-relaxed max-w-2xl">
-          我寫程式，但我更常在做的事情，是<strong class="text-ink-900 underline-wave">想辦法解決一個真正的問題</strong>。
-          所以這幾年，我也花很多時間在玩 AI 自動化——讓 AI 幫忙分擔流程裡那些重複又無聊的事。
-        </p>
-
-        <!-- Contact Pills Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <!-- Phone -->
-          <button onclick="copyText('0921515408', '電話號碼 0921-515408')" class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-cream-200 hover:border-latte-400 hover:shadow-card text-left transition-all group">
-            <div class="flex items-center gap-3">
-              <div class="p-2 rounded-xl bg-latte-400/15 text-latte-600 group-hover:bg-latte-400 group-hover:text-white transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-              </div>
-              <div>
-                <div class="text-xs text-ink-700/70">手機號碼（點一下複製）</div>
-                <div class="text-sm font-semibold text-ink-900 mt-0.5">0921-515408</div>
-              </div>
-            </div>
-            <svg class="w-4 h-4 text-cream-300 group-hover:text-latte-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-          </button>
-
-          <!-- Line ID -->
-          <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-cream-200 hover:border-sage-500 hover:shadow-card text-left transition-all group">
-            <div class="flex items-center gap-3">
-              <div class="p-2 rounded-xl bg-sage-500/15 text-sage-600 group-hover:bg-sage-500 group-hover:text-white transition-colors">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
-              </div>
-              <div>
-                <div class="text-xs text-ink-700/70">LINE ID（點一下加好友）</div>
-                <div class="text-sm font-semibold text-sage-600 mt-0.5">bill80362</div>
-              </div>
-            </div>
-            <svg class="w-4 h-4 text-cream-300 group-hover:text-sage-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-          </a>
-
-          <!-- Location -->
-          <div class="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-2xl bg-cream-100 border border-cream-200 text-ink-700">
-            <div class="p-2 rounded-xl bg-cream-200 text-ink-700">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            </div>
-            <div>
-              <div class="text-xs text-ink-700/70">我在哪裡</div>
-              <div class="text-sm font-medium text-ink-800 mt-0.5">台中市東區公園東路166號 <span class="text-ink-700/60 text-xs">（台中火車站附近，可以約見面聊聊 ☕）</span></div>
-            </div>
+    <!-- ===== Hero ===== -->
+    <section class="pt-8 sm:pt-16 pb-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-600 text-xs font-semibold tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+            AI × Laravel Technical Consultant
           </div>
-        </div>
-      </div>
 
-      <!-- Avatar Card -->
-      <div class="lg:col-span-4 flex justify-center">
-        <div class="relative w-64 h-72 sm:w-72 sm:h-80">
-          <div class="tape"></div>
-          <div class="paper-card relative w-full h-full rounded-3xl bg-cream-100 overflow-hidden border border-cream-200 flex flex-col">
-            <div class="flex-1 flex items-center justify-center bg-gradient-to-b from-cream-100 to-cream-200">
-              <div class="text-center space-y-3 p-6">
-                <div class="w-28 h-28 mx-auto rounded-full bg-white border-4 border-cream-200 flex items-center justify-center shadow-soft overflow-hidden">
-                  <img src="./photo.jpg" alt="Bill Avatar" class="w-full h-full object-cover">
-                </div>
-                <div class="hand text-2xl text-rosewood-500">Bill</div>
-                <div class="text-xs text-ink-700/70">寫程式 · 玩 AI · 解決問題</div>
-              </div>
-            </div>
-            <div class="p-4 bg-white border-t border-cream-200 text-center">
-              <div class="flex items-center justify-center gap-2 text-xs">
-                <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-                <span class="text-sage-600 font-medium">目前可接新案子</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy-800 leading-[1.15]">
+            AI 導入
+            <span class="block mt-1 gradient-text">× Laravel 技術顧問</span>
+          </h1>
 
-    <!-- Expertise Section -->
-    <section id="expertise" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-cream-200 pb-5">
-        <div>
-          <div class="text-xs text-rosewood-500 font-medium tracking-wider uppercase">What I do</div>
-          <p class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">我可以幫你什麼忙？</p>
-        </div>
-        <div class="hand text-xl text-latte-600">
-          寫程式是一回事，把事做對才是重點 :)
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Card 1 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-latte-400/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-latte-400/20 text-latte-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">基本功很扎實</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            寫了多年的網站後端，主要用 <strong class="text-ink-900">Laravel</strong>（一個很主流的 PHP 框架）+ <strong class="text-ink-900">MySQL</strong>（資料庫）+ <strong class="text-ink-900">Redis</strong>（記憶體快取），這些都是業界最常見也最穩定的選擇。
+          <p class="text-lg text-navy-600 leading-relaxed max-w-xl">
+            協助企業透過 <strong class="text-navy-800">AI 與軟體架構優化</strong>，降低人力成本、提升開發效率，打造可持續成長的系統。
           </p>
-        </div>
 
-        <!-- Card 2 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-rosewood-500/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-rosewood-500/15 text-rosewood-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">處理超大量數據</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            當你的報表有幾億筆資料，傳統資料庫會跑不動。我引進了 <strong class="text-rosewood-600">ClickHouse</strong> 這個專門處理大量數據的工具，讓以前跑不出來的統計報表，現在點下去幾秒就出來。
+          <p class="text-sm text-navy-500 leading-relaxed max-w-xl border-l-3 border-teal-400 pl-4">
+            專注於 AI Workflow、Laravel 效能優化、企業 Log 分析，協助企業解決真正的技術瓶頸。
           </p>
-        </div>
 
-        <!-- Card 3 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-sage-500/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-sage-500/15 text-sage-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">讓網站跑得更快</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            用 <strong class="text-sage-600">Laravel Octane</strong>（讓程式不用每次都重新啟動的技術），系統速度直接快 <strong class="text-ink-900">7~10 倍</strong>，也順便幫你省下雲端主機的費用。
-          </p>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-latte-400/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-latte-400/20 text-latte-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">交件超快</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            用 <strong class="text-latte-600">AI 協同開發</strong>（讓 AI 幫忙寫程式碼）+ <strong class="text-ink-900">Filament</strong>（快速做出後台介面的工具），原本要 2 週的功能，現在 <strong class="text-ink-900">2 天</strong>就能交給你。
-          </p>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-rosewood-500/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-rosewood-500/15 text-rosewood-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">上線後不會失控</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            搭配 <strong class="text-rosewood-600">open-spec</strong>（先寫好規格再開工的方法）+ 嚴格的測試，AI 寫出來的程式碼會乖乖地模組化、可控、好維護，不會變成「上線就爛尾」的噩夢。
-          </p>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="paper-card rounded-2xl p-6 space-y-3 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-20 h-20 bg-sage-500/10 rounded-bl-[60px]"></div>
-          <div class="w-11 h-11 rounded-2xl bg-sage-500/15 text-sage-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-          </div>
-          <h3 class="text-lg font-bold text-ink-900">流量大也能撐住</h3>
-          <p class="text-sm text-ink-700 leading-relaxed">
-            熟悉 <strong class="text-sage-600">Load Balancing</strong>（把流量分散到多台主機）這類架構，當你的網站突然爆紅，不用重寫整個系統就能直接擴充容量。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Works / Showcase Section -->
-    <section id="works" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-cream-200 pb-5">
-        <div>
-          <div class="text-xs text-rosewood-500 font-medium tracking-wider uppercase">My recent work</div>
-          <p class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">最近在做的小作品</p>
-        </div>
-        <a href="https://taste-novel.com/novels" target="_blank" class="inline-flex items-center gap-2 text-sm text-rosewood-500 hover:text-rosewood-600 transition-colors">
-          <span>直接去看 → taste-novel.com</span>
-        </a>
-      </div>
-
-      <!-- Main Showcase Container -->
-      <div class="paper-card rounded-3xl bg-white border-latte-400/40 overflow-hidden">
-        <!-- Top Banner -->
-        <div class="p-6 sm:p-8 bg-gradient-to-r from-cream-100 via-cream-50 to-cream-100 border-b border-cream-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-sage-500/20 text-sage-600 text-xs font-bold border border-sage-500/30">✨ 已上線運作中</span>
-              <span class="text-xs text-ink-700/60">一個 AI 自動寫小說的實驗</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-bold text-ink-900 tracking-tight">
-              我讓一群 AI 自己寫小說、自己上架 ✨
-            </h3>
-            <p class="text-ink-700 text-sm sm:text-base max-w-3xl">
-              打造了一組多角色 AI 團隊，模擬一個內容工作室的運作。系統已經上線，而且<strong class="text-rosewood-500">自動寫完並上架了 27 篇小說</strong>——我只需要跟其中一個 AI 總監溝通，其他 AI 同事之間會自己協調。
-            </p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a href="https://taste-novel.com/novels" target="_blank" class="px-5 py-3 rounded-2xl bg-rosewood-500 hover:bg-rosewood-600 text-white font-medium text-sm text-center shadow-soft transition-all">
-              去看看這些小說 →
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-bold text-base shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition-all pulse-ring relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              <span>預約 30 分鐘技術諮詢</span>
+            </a>
+            <a href="#services" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-navy-50 text-navy-700 font-medium text-sm border border-navy-200 transition-all">
+              了解服務項目 →
             </a>
           </div>
         </div>
 
-        <!-- Roles Grid -->
-        <div class="p-6 sm:p-8 bg-cream-50/50">
-          <h4 class="text-sm font-bold text-ink-700 mb-5">這個 AI 團隊的成員 👥</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <!-- Role 1 -->
-            <div class="p-4 rounded-2xl bg-white border border-cream-200 relative">
-              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">� AI 總監</div>
-              <div class="text-base font-bold text-ink-900 mb-2">總監（我的對口窗口）</div>
-              <p class="text-xs text-ink-700/80 leading-relaxed">
-                我唯一需要直接溝通的 AI，會幫我把任務轉派給其他 AI 同事，再把進度回報給我。
-              </p>
-            </div>
-            <!-- Role 2 -->
-            <div class="p-4 rounded-2xl bg-white border border-cream-200">
-              <div class="text-[10px] text-latte-600 font-bold mb-1 tracking-wider">🤖 AI 寫手</div>
-              <div class="text-base font-bold text-ink-900 mb-2">小說作者</div>
-              <p class="text-xs text-ink-700/80 leading-relaxed">
-                負責設定故事世界觀、角色個性，然後一章一章把劇情寫出來。
-              </p>
-            </div>
-            <!-- Role 3 -->
-            <div class="p-4 rounded-2xl bg-white border border-cream-200">
-              <div class="text-[10px] text-sage-600 font-bold mb-1 tracking-wider">🤖 AI 編輯</div>
-              <div class="text-base font-bold text-ink-900 mb-2">出版小編</div>
-              <p class="text-xs text-ink-700/80 leading-relaxed">
-                透過 MCP（讓 AI 直接操作工具的協定）自動排版、把小說發布到網站上。
-              </p>
-            </div>
-            <!-- Role 4 -->
-            <div class="p-4 rounded-2xl bg-white border border-cream-200">
-              <div class="text-[10px] text-rosewood-500 font-bold mb-1 tracking-wider">🤖 AI 工程師</div>
-              <div class="text-base font-bold text-ink-900 mb-2">平台工程師</div>
-              <p class="text-xs text-ink-700/80 leading-relaxed">
-                用 Laravel Filament v5 + MCP 把整個平台架設好，自己維護、自己修 bug。
-              </p>
-            </div>
-            <!-- Role 5 -->
-            <div class="p-4 rounded-2xl bg-white border border-cream-200">
-              <div class="text-[10px] text-latte-600 font-bold mb-1 tracking-wider">🤖 AI 數據師</div>
-              <div class="text-base font-bold text-ink-900 mb-2">行銷分析師</div>
-              <p class="text-xs text-ink-700/80 leading-relaxed">
-                自動抓 Google Analytics 的流量資料，整理成報告給總監參考。
-              </p>
+        <!-- Hero Visual -->
+        <div class="hidden lg:flex justify-center">
+          <div class="relative w-80 h-80">
+            <div class="absolute inset-0 bg-gradient-to-br from-navy-100 to-teal-100 rounded-3xl rotate-6"></div>
+            <div class="absolute inset-0 bg-white border border-navy-200 rounded-3xl shadow-soft p-8 flex flex-col justify-center">
+              <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-teal-500/15 flex items-center justify-center text-teal-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-navy-500">AI Workflow</div>
+                    <div class="text-sm font-bold text-navy-800">流程自動化</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gold-400/20 flex items-center justify-center text-gold-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-navy-500">Laravel 效能</div>
+                    <div class="text-sm font-bold text-navy-800">7~10x 加速</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-navy-500/10 flex items-center justify-center text-navy-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-navy-500">AI Log 分析</div>
+                    <div class="text-sm font-bold text-navy-800">智能監控</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-navy-100">
+                <div class="flex items-center gap-2 text-xs text-teal-600 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                  目前開放顧問預約
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- Mermaid Diagram Box -->
-        <div class="p-6 sm:p-10 border-t border-cream-200 bg-white">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-2">
-              <span class="text-base">🔁</span>
-              <span class="text-sm font-bold text-ink-900">整個流程長這樣（AI 自己跑、自己回報）</span>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-cream-50 border border-cream-200 overflow-x-auto flex justify-center">
-            <div class="mermaid text-center">
-flowchart TD
-    Bill["🧑 Bill 我<br/>唯一真人"]
-    CEO["🤖 AI 總監<br/>我的對口窗口"]
-    Writer["🤖 AI 寫手<br/>世界觀／角色／劇情"]
-    Publisher["🤖 AI 編輯<br/>MCP 自動發布"]
-    Platform[("🌐 小說平台<br/>taste-novel.com")]
-    Promo["🤖 AI 數據師<br/>GA4 行銷報告"]
-    Engineer["🤖 AI 工程師<br/>Filament v5 + MCP"]
-
-    Bill -->|下指令／看進度| CEO
-    CEO -->|轉派任務| Writer
-    Writer -->|交稿| Publisher
-    Publisher -->|上架| Platform
-    Platform -->|流量數據| Promo
-    Promo -->|回報給總監| CEO
-    CEO -.->|AI 之間協作| Writer
-
-    Engineer -.->|建置維護| Platform
-            </div>
-          </div>
-
-          <p class="text-sm text-ink-700 mt-6 text-center leading-relaxed bg-cream-100 rounded-2xl p-4 border border-cream-200">
-            💡 這套做法證明了：<strong class="text-ink-900">AI 們可以自己合作、自己發布、自己看數據調整方向</strong>。同樣的邏輯也能用在電商自動上架、行銷內容生產、客服自動化⋯⋯很多地方。
-          </p>
         </div>
       </div>
     </section>
 
-    <!-- Cooperation Section -->
-    <section id="cooperation" class="paper-card rounded-3xl p-8 sm:p-12 border-sage-500/40 relative overflow-hidden text-center space-y-7">
-      <div class="absolute -top-20 -right-20 w-60 h-60 bg-sage-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-rosewood-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ===== 我能幫您解決什麼？ ===== -->
+    <section id="services" class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs text-teal-600 font-semibold tracking-widest uppercase">Services</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">我能幫您解決什麼？</h2>
+        <p class="text-navy-500">針對企業最常見的技術痛點，提供可落地的解決方案</p>
+      </div>
 
-      <div class="relative max-w-2xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-500/15 text-sage-600 text-xs font-bold">
-          ☕ 一起聊聊吧
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: AI 導入顧問 -->
+        <div class="card-hover bg-white border border-navy-100 rounded-2xl p-7 shadow-card flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-3">AI 導入顧問</h3>
+          <p class="text-sm text-navy-600 leading-relaxed mb-5 flex-1">
+            協助企業將 AI 導入日常工作流程，降低重複性工作，提高團隊產能。
+          </p>
+          <div class="space-y-2 mb-5">
+            <div class="text-xs font-semibold text-navy-500 uppercase tracking-wider">服務內容</div>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-teal-500 shrink-0"></span>AI Agent 工作流設計</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-teal-500 shrink-0"></span>MCP Server 建置</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-teal-500 shrink-0"></span>知識庫建置</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-teal-500 shrink-0"></span>Claude Code / Open Spec / Hermes Agent </li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-teal-500 shrink-0"></span>自動化工作流程</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-navy-100">
+            <div class="text-xs font-semibold text-teal-600 uppercase tracking-wider mb-1">預期成果</div>
+            <p class="text-xs text-navy-500">降低人力成本 · 提高跨部門整合效率 · 縮短交付時間</p>
+          </div>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-ink-900 tracking-tight">
-          找工程師、找外包、找顧問，都可以聊聊
+
+        <!-- Card 2: Laravel 效能優化 -->
+        <div class="card-hover bg-white border border-navy-100 rounded-2xl p-7 shadow-card flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-gold-400/15 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-3">Laravel 效能優化</h3>
+          <p class="text-sm text-navy-600 leading-relaxed mb-5 flex-1">
+            Web/API回應過慢、高流量問題——這些我都能處理，尤其電商、訂票系統、遊戲後台等高併發系統，能幫助您提升 7~10 倍效能。
+          </p>
+          <div class="space-y-2 mb-5">
+            <div class="text-xs font-semibold text-navy-500 uppercase tracking-wider">服務內容</div>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-gold-500 shrink-0"></span>Laravel 性能優化 橫向擴充</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-gold-500 shrink-0"></span>SQL 優化 大數據資料庫</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-gold-500 shrink-0"></span>Octane 實戰經驗 高併發處理</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-gold-500 shrink-0"></span>Queue / Redis 優化</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-gold-500 shrink-0"></span>壓力測試-驗證提升狀況</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-navy-100">
+            <div class="text-xs font-semibold text-gold-600 uppercase tracking-wider mb-1">預期成果</div>
+            <p class="text-xs text-navy-500">回應速度提升 7~10 倍 · 降低伺服器成本 · 系統穩定不當機</p>
+          </div>
+        </div>
+
+        <!-- Card 3: AI Log Intelligence -->
+        <div class="card-hover bg-white border border-navy-100 rounded-2xl p-7 shadow-card flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-navy-500/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-3">AI Log 分析</h3>
+          <p class="text-sm text-navy-600 leading-relaxed mb-5 flex-1">
+            建立集中式 Log Server，結合 AI 進行數據分析、即時給予修正建議。
+          </p>
+          <div class="space-y-2 mb-5">
+            <div class="text-xs font-semibold text-navy-500 uppercase tracking-wider">服務內容</div>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-navy-500 shrink-0"></span>Log Server 環境架設</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-navy-500 shrink-0"></span>Grafana X AI 自訂監控面板超簡單</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-navy-500 shrink-0"></span>AI串接大數據 x 修正建議回饋</li>
+              <li class="flex items-center gap-2 text-sm text-navy-600"><span class="w-1 h-1 rounded-full bg-navy-500 shrink-0"></span>Log大數據使用實戰</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-navy-100">
+            <div class="text-xs font-semibold text-navy-600 uppercase tracking-wider mb-1">支援環境</div>
+            <p class="text-xs text-navy-500">Laravel x Grafaba x Apache x Nginx x MySQL</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 顧問服務總覽 ===== -->
+    <section class="bg-white border border-navy-100 rounded-3xl shadow-soft p-8 sm:p-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+        <div class="text-xs text-teal-600 font-semibold tracking-widest uppercase">Consulting</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">顧問服務</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-5 rounded-2xl bg-teal-500/5 border border-teal-500/10 text-center">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-teal-500/15 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <div class="text-sm font-bold text-navy-800">AI Workflow</div>
+          <p class="text-xs text-navy-500 mt-1">企業 AI 導入<br>Agent · 自動化</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gold-400/5 border border-gold-400/10 text-center">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-gold-400/15 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          </div>
+          <div class="text-sm font-bold text-navy-800">Laravel 顧問</div>
+          <p class="text-xs text-navy-500 mt-1">架構規劃<br>Code Review · 效能優化</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-navy-500/5 border border-navy-500/10 text-center">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-navy-500/10 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <div class="text-sm font-bold text-navy-800">系統健檢</div>
+          <p class="text-xs text-navy-500 mt-1">壓力測試<br>APM · 瓶頸分析</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-teal-500/5 border border-teal-500/10 text-center">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-teal-500/15 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+          </div>
+          <div class="text-sm font-bold text-navy-800">DevOps</div>
+          <p class="text-xs text-navy-500 mt-1">Docker · CI/CD<br>Log · 監控</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gold-400/5 border border-gold-400/10 text-center">
+          <div class="w-10 h-10 mx-auto rounded-xl bg-gold-400/15 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          </div>
+          <div class="text-sm font-bold text-navy-800">技術教育</div>
+          <p class="text-xs text-navy-500 mt-1">AI 與 Laravel<br>企業培訓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI Development Workflow ===== -->
+    <section class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs text-teal-600 font-semibold tracking-widest uppercase">AI Development</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">AI 開發 解決痛點</h2>
+        <p class="text-navy-500">協助工程團隊建立完整 AI 開發流程，讓 AI 真正融入日常開發</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">資料瑣碎零散</div>
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">每個系統都有想整合的東西</div>
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">開發成本過高</div>
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">Claude Code 怎麼索取這些資料</div>
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">Hermes Agent 怎麼索取這些資料</div>
+        <div class="p-4 rounded-xl bg-white border border-navy-100 text-center text-sm font-medium text-navy-700 card-hover">缺少專人引導</div>
+      </div>
+    </section>
+
+    <!-- ===== 為什麼找我？ ===== -->
+    <section id="why-me" class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs text-teal-600 font-semibold tracking-widest uppercase">Why Me</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">為什麼找我？</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center shrink-0 mt-0.5">
+            <span class="text-teal-600 font-bold text-sm">10+</span>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">超過 10 年 PHP / Laravel 經驗</div>
+            <p class="text-sm text-navy-500 leading-relaxed">經歷過各種規模的專案</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/15 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">熟悉大型系統架構</div>
+            <p class="text-sm text-navy-500 leading-relaxed">處理過數億筆資料的報表系統，了解高流量場景的架構設計</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-navy-500/10 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">AI Coding Workflow 實戰</div>
+            <p class="text-sm text-navy-500 leading-relaxed">實際用 AI 協同開發上線專案，不是紙上談兵</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">AI 導入顧問經驗</div>
+            <p class="text-sm text-navy-500 leading-relaxed">協助企業評估與導入 AI 工具，從 Workflow 設計到落地執行</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/15 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">效能與維運最佳化</div>
+            <p class="text-sm text-navy-500 leading-relaxed">從 SQL 到 Infrastructure，全端效能調校經驗</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-navy-100 shadow-card">
+          <div class="w-10 h-10 rounded-xl bg-navy-500/10 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          </div>
+          <div>
+            <div class="font-bold text-navy-800 mb-1">從開發到部署一站式協助</div>
+            <p class="text-sm text-navy-500 leading-relaxed">不只是寫 code，從架構規劃、開發、測試到上線部署全程參與</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 合作流程 ===== -->
+    <section id="process" class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs text-teal-600 font-semibold tracking-widest uppercase">Process</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800">合作流程</h2>
+        <p class="text-navy-500">從初次接觸到持續追蹤，每一步都清楚透明</p>
+      </div>
+
+      <div class="relative">
+        <!-- Desktop steps -->
+        <div class="hidden sm:grid grid-cols-5 gap-4 relative step-line">
+          <div class="text-center relative">
+            <div class="step-dot w-14 h-14 mx-auto rounded-2xl bg-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-soft mb-4">1</div>
+            <div class="font-bold text-navy-800 text-sm">免費技術諮詢</div>
+            <p class="text-xs text-navy-500 mt-1">30 分鐘</p>
+          </div>
+          <div class="text-center relative">
+            <div class="step-dot w-14 h-14 mx-auto rounded-2xl bg-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-soft mb-4">2</div>
+            <div class="font-bold text-navy-800 text-sm">了解系統痛點</div>
+            <p class="text-xs text-navy-500 mt-1">深度訪談</p>
+          </div>
+          <div class="text-center relative">
+            <div class="step-dot w-14 h-14 mx-auto rounded-2xl bg-gold-500 text-white flex items-center justify-center font-bold text-lg shadow-soft mb-4">3</div>
+            <div class="font-bold text-navy-800 text-sm">提出改善方案</div>
+            <p class="text-xs text-navy-500 mt-1">具體計畫</p>
+          </div>
+          <div class="text-center relative">
+            <div class="step-dot w-14 h-14 mx-auto rounded-2xl bg-navy-600 text-white flex items-center justify-center font-bold text-lg shadow-soft mb-4">4</div>
+            <div class="font-bold text-navy-800 text-sm">協助導入</div>
+            <p class="text-xs text-navy-500 mt-1">落地執行</p>
+          </div>
+          <div class="text-center relative">
+            <div class="step-dot w-14 h-14 mx-auto rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-soft mb-4">5</div>
+            <div class="font-bold text-navy-800 text-sm">持續追蹤</div>
+            <p class="text-xs text-navy-500 mt-1">長期優化</p>
+          </div>
+        </div>
+
+        <!-- Mobile steps -->
+        <div class="sm:hidden space-y-4">
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-navy-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-teal-500 text-white flex items-center justify-center font-bold text-lg shrink-0">1</div>
+            <div>
+              <div class="font-bold text-navy-800">免費技術諮詢</div>
+              <p class="text-xs text-navy-500">30 分鐘初步了解</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-navy-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-teal-500 text-white flex items-center justify-center font-bold text-lg shrink-0">2</div>
+            <div>
+              <div class="font-bold text-navy-800">了解系統痛點</div>
+              <p class="text-xs text-navy-500">深度訪談與分析</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-navy-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-gold-500 text-white flex items-center justify-center font-bold text-lg shrink-0">3</div>
+            <div>
+              <div class="font-bold text-navy-800">提出改善方案</div>
+              <p class="text-xs text-navy-500">具體計畫與時程</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-navy-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-navy-600 text-white flex items-center justify-center font-bold text-lg shrink-0">4</div>
+            <div>
+              <div class="font-bold text-navy-800">協助導入</div>
+              <p class="text-xs text-navy-500">落地執行與測試</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-navy-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shrink-0">5</div>
+            <div>
+              <div class="font-bold text-navy-800">持續追蹤</div>
+              <p class="text-xs text-navy-500">長期優化與維護</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 聯絡我 ===== -->
+    <section id="contact" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 p-8 sm:p-14 text-center text-white space-y-8 shadow-glow">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-2xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/90 text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+          預約免費諮詢
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          如果您的企業正在規劃<br>AI 導入、Laravel 效能改善或系統架構升級
         </h2>
-        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
-          不管是<strong class="text-ink-900">想找個長期配合的工程師</strong>、<strong class="text-ink-900">一個系統想外包給人做</strong>，或是<strong class="text-ink-900">想找人聊聊 AI 怎麼導入工作流程</strong>，都歡迎加我 LINE 隨便聊聊。沒有壓力，先認識一下也不錯 :)
+        <p class="text-white/70 text-base sm:text-lg leading-relaxed">
+          歡迎聯繫，我們可以先約 30 分鐘聊聊，沒有壓力。
         </p>
       </div>
 
       <div class="relative flex flex-wrap justify-center gap-4 pt-2">
-        <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-base shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <a href="https://line.me/ti/p/znTpifSNn1" target="_blank" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-base shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition-all">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg>
-          <span>加 LINE 直接聊聊</span>
+          <span>預約免費諮詢</span>
         </a>
 
-        <button onclick="copyText('bill80362', 'Line ID bill80362')" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-cream-100 text-ink-700 text-sm border border-cream-200 transition-all">
-          <svg class="w-4 h-4 text-ink-700/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-          <span>複製 ID：bill80362</span>
+        <button onclick="copyText('0921515408', '電話號碼 0921-515408')" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm border border-white/15 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          <span>0921-515408</span>
+        </button>
+
+        <button onclick="copyText('bill80362', 'Line ID bill80362')" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm border border-white/15 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>複製 LINE ID：bill80362</span>
         </button>
       </div>
 
-      <div class="relative hand text-2xl text-rosewood-500 pt-2">
-        — 期待跟你聊聊天 ✨
+      <div class="relative text-white/50 text-sm pt-2">
+        台中市東區公園東路166號（台中火車站附近，可以約見面聊聊 ☕），也可以約線上喔！
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-cream-200 bg-cream-50 py-8 text-center text-xs text-ink-700/60">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>© 2026 Bill 陳俊瑋 · 謝謝你看到這裡 :)</div>
+  <footer class="border-t border-navy-100 bg-white py-8 text-center text-xs text-navy-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© 2026 Bill 陳俊瑋 · AI × Laravel Technical Consultant</div>
       <div class="flex items-center gap-3">
         <span>Laravel</span>
-        <span>•</span>
+        <span>·</span>
         <span>ClickHouse</span>
-        <span>•</span>
+        <span>·</span>
         <span>AI Agent MCP</span>
+        <span>·</span>
+        <span>DevOps</span>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
   <script>
-    // Initialize Mermaid
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'default',
-      themeVariables: {
-        primaryColor: '#faf3e7',
-        primaryTextColor: '#3f3221',
-        primaryBorderColor: '#d9a87a',
-        lineColor: '#a86c3f',
-        secondaryColor: '#f3e7d3',
-        tertiaryColor: '#ffffff',
-        fontFamily: '"Noto Sans TC", sans-serif'
-      },
-      securityLevel: 'loose',
-      flowchart: {
-        useMaxWidth: true,
-        htmlLabels: true,
-        curve: 'basis'
-      }
-    });
-
-    // Copy Toast Helper
     function copyText(text, label) {
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById('toast');
